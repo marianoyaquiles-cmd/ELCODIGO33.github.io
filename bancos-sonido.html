@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL CODIGO 33 Bancos de sonido gratis</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+  :root{
+    --base:#101014;
+    --panel:#18181f;
+    --panel-2:#1f1f29;
+    --line:#2d2d3a;
+    --lime:#baff29;
+    --lime-dim:#5e7f1e;
+    --coral:#ff5470;
+    --text:#f1f0f5;
+    --muted:#8b8a99;
+  }
+
+  *{ box-sizing:border-box; }
+  body{
+    margin:0;
+    background:
+      radial-gradient(circle at 15% -10%, rgba(186,255,41,0.07), transparent 45%),
+      var(--base);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{ max-width:1100px; margin:0 auto; padding:52px 22px 90px; }
+
+  /* ---------- HERO ---------- */
+  header.hero{ margin-bottom:20px; }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--lime);
+    margin-bottom:12px;
+  }
+  h1{
+    font-family:'Sora', sans-serif;
+    font-weight:800;
+    font-size:clamp(30px, 5vw, 46px);
+    margin:0 0 12px;
+    line-height:1.08;
+    letter-spacing:-.01em;
+  }
+  .sub{
+    color:var(--muted);
+    max-width:580px;
+    font-size:15px;
+    line-height:1.6;
+    margin:0;
+  }
+
+  /* ---------- WAVEFORM (signature) ---------- */
+  .waveform{
+    display:flex;
+    align-items:flex-end;
+    gap:3px;
+    height:64px;
+    margin:30px 0 34px;
+  }
+  .waveform span{
+    display:block;
+    width:5px;
+    border-radius:3px;
+    background:var(--lime);
+    opacity:.75;
+    animation: bounce 1.4s ease-in-out infinite;
+  }
+  .waveform span:nth-child(odd){ background:var(--coral); }
+  @media (prefers-reduced-motion: reduce){ .waveform span{ animation:none; height:20px !important; } }
+  @keyframes bounce{
+    0%, 100%{ transform:scaleY(.3); }
+    50%{ transform:scaleY(1); }
+  }
+
+  /* ---------- CONTROLS ---------- */
+  .controls{
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .search-row input{
+    width:100%;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:13px 16px;
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    font-size:14px;
+    outline:none;
+  }
+  .search-row input:focus{ border-color:var(--lime-dim); }
+  .search-row input::placeholder{ color:var(--muted); }
+
+  .tabs{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .tab{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    color:var(--muted);
+    padding:8px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:border-color .15s ease, color .15s ease, background .15s ease;
+    user-select:none;
+  }
+  .tab:hover{ color:var(--text); border-color:var(--muted); }
+  .tab.active{
+    background:var(--lime);
+    border-color:var(--lime);
+    color:#132000;
+    font-weight:600;
+  }
+
+  /* ---------- GRID ---------- */
+  .grid{
+    margin-top:34px;
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(270px, 1fr));
+    gap:14px;
+  }
+
+  .card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:20px 20px 18px;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    text-decoration:none;
+    color:var(--text);
+    transition:border-color .15s ease, transform .12s ease, background .15s ease;
+  }
+  .card:hover{
+    border-color:var(--lime-dim);
+    transform:translateY(-2px);
+    background:var(--panel-2);
+  }
+
+  .card-top{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:10px;
+  }
+  .card-name{
+    font-family:'Sora', sans-serif;
+    font-weight:700;
+    font-size:16.5px;
+    line-height:1.2;
+  }
+  .badge{
+    flex-shrink:0;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    font-weight:600;
+    letter-spacing:.03em;
+    border:1px solid var(--line);
+    color:var(--muted);
+    border-radius:6px;
+    padding:3px 7px;
+    white-space:nowrap;
+  }
+  .badge.cc0{ border-color:var(--lime); color:var(--lime); }
+  .badge.attr{ border-color:var(--coral); color:var(--coral); }
+
+  .card-desc{
+    font-size:13px;
+    line-height:1.55;
+    color:var(--muted);
+    flex:1;
+  }
+
+  .card-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:4px;
+  }
+  .category-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.04em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+  .go{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--lime);
+  }
+
+  .empty-state{
+    grid-column:1/-1;
+    text-align:center;
+    color:var(--muted);
+    padding:50px 20px;
+    border:1px dashed var(--line);
+    border-radius:14px;
+    font-size:13.5px;
+  }
+
+  .legend{
+    display:flex;
+    flex-wrap:wrap;
+    gap:16px;
+    margin-top:14px;
+    font-size:12px;
+    color:var(--muted);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .legend span.dot{
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:50%;
+    margin-right:6px;
+  }
+  .dot.cc0{ background:var(--lime); }
+  .dot.attr{ background:var(--coral); }
+  .dot.other{ background:var(--muted); }
+
+  footer{
+    text-align:center;
+    margin-top:64px;
+    color:var(--muted);
+    font-size:11.5px;
+    font-family:'IBM Plex Mono', monospace;
+    line-height:1.7;
+    max-width:620px;
+    margin-left:auto; margin-right:auto;
+  }
+
+  @media (max-width:520px){
+    .waveform{ height:48px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+      <div class="wrap">
+  <img src="mariano portada.jpeg" alt="EL CODIGO 33 Bancos de sonido" style="width:100%; border-radius:14px; margin-bottom:30px; display:block;">
+
+  <header class="hero">
+    <h1>EL CODIGO 33<span style="color:#881124;"></span> TE REGALA Donde encontrar los mejores bancos de sonidos casi todos gratis, para usar en tus canciones</h1>
+    <p class="sub">Efectos, música y samples sin costo para tus videos, podcasts o producciones. Cada tarjeta indica el tipo de licencia para que sepas si necesitás dar crédito antes de usarla.</p>
+  </header>
+
+  <div class="waveform" id="waveform"></div>
+
+  <div class="controls">
+    <div class="search-row">
+      <input type="text" id="search" placeholder="Buscar por nombre, categoría o licencia…">
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div class="legend">
+      <span><span class="dot cc0"></span>Dominio público / sin atribución</span>
+      <span><span class="dot attr"></span>Requiere atribución o registro</span>
+      <span><span class="dot other"></span>Licencia propia de la plataforma</span>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    "Gratis" no siempre significa "libre para cualquier uso" — cada sitio define su propia licencia y algunas cambian archivo por archivo. Revisá los términos específicos antes de usar un sonido en un proyecto comercial.
+  </footer>
+</div>
+
+<script>
+  const SOUNDS = [
+    { name:"Freesound", url:"https://freesound.org", cat:"Efectos de sonido", badge:"attr",
+      desc:"La comunidad más grande de sonidos con licencia Creative Commons. Cada archivo tiene su propia licencia, así que conviene revisarla antes de usarlo." },
+    { name:"Pixabay Sound Effects", url:"https://pixabay.com/sound-effects/", cat:"Efectos de sonido", badge:"cc0",
+      desc:"Más de cien mil efectos royalty-free, sin necesidad de atribución ni siquiera para uso comercial." },
+    { name:"Mixkit", url:"https://mixkit.co/free-sound-effects/", cat:"Efectos de sonido", badge:"other",
+      desc:"Catálogo curado de efectos de alta calidad con licencia propia que permite uso comercial sin atribución." },
+    { name:"Zapsplat", url:"https://www.zapsplat.com", cat:"Efectos de sonido", badge:"attr",
+      desc:"Una de las bibliotecas más completas para cine, TV y videojuegos. Requiere cuenta gratuita para descargar." },
+    { name:"BBC Sound Effects", url:"https://sound-effects.bbcrewind.co.uk", cat:"Efectos de sonido", badge:"attr",
+      desc:"Archivo histórico de la BBC con miles de grabaciones. La licencia cubre uso personal y educativo, no siempre comercial." },
+    { name:"SoundBible", url:"https://soundbible.com", cat:"Efectos de sonido", badge:"cc0",
+      desc:"Biblioteca sencilla con efectos cortos en dominio público y Creative Commons, fácil de recorrer." },
+    { name:"FiftySounds", url:"https://www.fiftysounds.com", cat:"Efectos de sonido", badge:"cc0",
+      desc:"Descarga individual en mp3 de alta calidad, sin necesidad de crear una cuenta." },
+    { name:"ElevenLabs Sound Effects", url:"https://elevenlabs.io/sound-effects", cat:"Efectos de sonido", badge:"attr",
+      desc:"Genera efectos de sonido originales a partir de una descripción de texto (IA), con un cupo gratuito mensual." },
+    { name:"YouTube Audio Library", url:"https://www.youtube.com/audiolibrary", cat:"Música libre", badge:"cc0",
+      desc:"Biblioteca oficial de YouTube con música y efectos pensados para monetizar sin reclamos de copyright." },
+    { name:"Uppbeat", url:"https://uppbeat.io", cat:"Música libre", badge:"attr",
+      desc:"Música moderna organizada por clima y género. El plan gratis exige dar crédito en la descripción." },
+    { name:"Free Music Archive", url:"https://freemusicarchive.org", cat:"Música libre", badge:"attr",
+      desc:"Archivo curado de música bajo distintas licencias Creative Commons, con filtros para uso comercial." },
+    { name:"Incompetech", url:"https://incompetech.com", cat:"Música libre", badge:"attr",
+      desc:"Cientos de pistas compuestas por Kevin MacLeod, listas para usar citando al autor en los créditos." },
+    { name:"Bensound", url:"https://www.bensound.com", cat:"Música libre", badge:"attr",
+      desc:"Catálogo prolijo organizado por estilo. Gratis citando la fuente, o de pago para omitir la atribución." },
+    { name:"Free PD", url:"https://freepd.com", cat:"Música libre", badge:"cc0",
+      desc:"Toda la música publicada es de dominio público total, sin ningún tipo de atribución requerida." },
+    { name:"99Sounds", url:"https://99sounds.org", cat:"Samples & loops", badge:"cc0",
+      desc:"Packs de samples y loops pensados para beatmakers y productores musicales, listos para tu DAW." },
+  ];
+
+  const CATS = ["Todas", ...Array.from(new Set(SOUNDS.map(s => s.cat)))];
+  const BADGE_LABEL = { cc0:"SIN ATRIBUCIÓN", attr:"ATRIBUCIÓN / REGISTRO", other:"LICENCIA PROPIA" };
+
+  const tabsEl = document.getElementById('tabs');
+  const gridEl = document.getElementById('grid');
+  const searchEl = document.getElementById('search');
+  const waveformEl = document.getElementById('waveform');
+  let activeCat = "Todas";
+
+  // build waveform bars
+  for(let i=0;i<48;i++){
+    const bar = document.createElement('span');
+    const h = 14 + Math.round(Math.random()*50);
+    bar.style.height = h + 'px';
+    bar.style.animationDelay = (Math.random()*1.4).toFixed(2) + 's';
+    waveformEl.appendChild(bar);
+  }
+
+  CATS.forEach(cat => {
+    const tab = document.createElement('div');
+    tab.className = 'tab' + (cat === activeCat ? ' active' : '');
+    tab.textContent = cat;
+    tab.addEventListener('click', () => {
+      activeCat = cat;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      render();
+    });
+    tabsEl.appendChild(tab);
+  });
+
+  searchEl.addEventListener('input', render);
+
+  function render(){
+    const q = searchEl.value.trim().toLowerCase();
+    const filtered = SOUNDS.filter(s => {
+      const matchesCat = activeCat === "Todas" || s.cat === activeCat;
+      const matchesQ = !q || s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
+      return matchesCat && matchesQ;
+    });
+
+    gridEl.innerHTML = '';
+    if(filtered.length === 0){
+      gridEl.innerHTML = '<div class="empty-state">No encontramos ningún banco de sonidos con ese filtro. Probá con otra palabra o categoría.</div>';
+      return;
+    }
+
+    filtered.forEach(s => {
+      const card = document.createElement('a');
+      card.className = 'card';
+      card.href = s.url;
+      card.target = '_blank';
+      card.rel = 'noopener';
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="card-name">${s.name}</span>
+          <span class="badge ${s.badge}">${BADGE_LABEL[s.badge]}</span>
+        </div>
+        <div class="card-desc">${s.desc}</div>
+        <div class="card-bottom">
+          <span class="category-tag">${s.cat}</span>
+          <span class="go">Visitar ↗</span>
+        </div>
+      `;
+      gridEl.appendChild(card);
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>
